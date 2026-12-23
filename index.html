@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+:root{--purple:#6849e9;--purple2:#794fe9;--deep:#4520b8;--pink:#e85acb;--cyan:#51c9e8;--yellow:#ffd34f;--green:#80dc48;--ink:#39227d;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#8750ef 0%,#6849e9 55%,#5a3fe0 100%);font-family:"Baloo 2",Arial,Helvetica,sans-serif;color:white}
+button{font:inherit;cursor:pointer;border:0}
+.app{width:min(100%,520px);min-height:100vh;margin:auto;padding:18px 17px 24px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:'Fredoka','Nunito',sans-serif;font-size:27px;font-weight:700;letter-spacing:1px;text-shadow:0 3px 0 #4c2ab9}
+.brand span{color:var(--yellow)}
+.stats{display:flex;gap:8px}
+.stat{background:#ffffff24;border:2px solid #ffffff8a;border-radius:20px;padding:7px 12px;font-weight:900;font-size:13px;white-space:nowrap}
+.level{font-family:'Fredoka','Nunito',sans-serif;align-self:center;margin:20px 0 16px;padding:7px 25px;border:3px solid white;border-radius:24px;font-weight:900;letter-spacing:1px;background:#5734c9}
+.panel{background:#fff;color:var(--ink);border-radius:26px;padding:18px;box-shadow:0 7px 0 #4524b4,0 12px 24px #32178a44}
+.panel-title{font-family:'Fredoka','Nunito',sans-serif;background:var(--cyan);color:white;border-radius:20px;text-align:center;padding:8px 12px;font-size:14px;font-weight:1000;letter-spacing:1.5px;margin-bottom:16px}
+.hero{text-align:center;padding:23px 10px 18px}
+.hero h1{font-family:'Fredoka','Nunito',sans-serif;font-size:32px;margin:0 0 8px;letter-spacing:1px}
+.hero p{margin:0;color:#7a69b0;font-size:14px;line-height:1.5}
+.play{font-family:'Fredoka','Nunito',sans-serif;display:block;margin:20px auto 0;background:var(--green);color:white;border:3px solid white;border-radius:30px;padding:13px 46px;font-weight:1000;letter-spacing:1.4px;box-shadow:0 4px 0 #4ba92b}
+.section{margin-top:22px}
+.section-heading{font-family:'Fredoka','Nunito',sans-serif;font-size:15px;font-weight:1000;letter-spacing:1.5px;margin:0 0 12px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{background:white;color:var(--ink);border-radius:20px;padding:14px 12px;text-align:left;box-shadow:0 5px 0 #4828b5;min-height:110px}
+.game strong{font-family:'Fredoka','Nunito',sans-serif;display:block;font-size:17px;margin-bottom:7px}
+.game small{color:#8575b5;font-size:12px;line-height:1.35}
+.game .tag{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:14px;color:white;font-size:10px;font-weight:900;letter-spacing:1px}
+.yellow{background:var(--yellow)}.pink{background:var(--pink)}.cyan{background:var(--cyan)}.green{background:var(--green)}.purple{background:#9360e9}
+.bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto;padding-top:24px}
+.tab{font-family:'Fredoka','Nunito',sans-serif;padding:12px 4px 10px;border-radius:17px;color:white;font-size:11px;font-weight:1000;letter-spacing:.5px;box-shadow:0 4px 0 #4524b4}
+.tab span{display:block;font-size:19px;margin-bottom:5px}
+.hidden{display:none!important}
+.screen{margin-top:14px}
+.back{font-family:'Fredoka','Nunito',sans-serif;background:#ffffff25;color:white;border:2px solid #ffffff8a;border-radius:20px;padding:8px 14px;font-weight:900;margin-bottom:13px}
+.action{font-family:'Fredoka','Nunito',sans-serif;border-radius:22px;padding:11px 17px;color:white;font-weight:1000;letter-spacing:.7px;box-shadow:0 4px 0 #4524b4}
+.action.yellow{color:#765000}.action.pink{color:white}.action.cyan{color:white}.action.green{color:white}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:15px 0}
+.card{width:53px;height:76px;border-radius:9px;background:#fff;color:#30215e;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;box-shadow:0 3px 0 #c6c1d9}
+.card.red{color:#e34b70}
+.card.backcard{background:linear-gradient(135deg,#8154eb,#5632c7);color:white;border:3px solid white}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{background:#e8faff;color:#3b75a0;border-radius:16px;padding:11px;text-align:center;font-weight:800;font-size:13px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;font-weight:800}
+.score{font-size:26px;font-weight:1000;color:#6645dc;text-align:center}
+.pill{display:inline-block;border-radius:18px;background:#eeeaff;padding:7px 12px;font-size:12px;font-weight:900;color:#6a4bd0}
+.option{background:#f2efff;color:#4c338e;border-radius:14px;padding:12px;font-weight:800;text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+footer{text-align:center;color:#ffffffa8;font-size:11px;padding:17px 0 0}
+@media(min-width:520px){.app{padding-top:24px}.game{min-height:125px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span>CARD</span> CLUB</div>
+    <div class="stats"><div class="stat">POINTS <b id="points">1,000</b></div></div>
+  </header>
+  <div class="level" id="level">LEVEL 01</div>
+
+  <main id="home">
+    <section class="panel hero">
+      <div class="panel-title">WELCOME TO CARD CLUB</div>
+      <h1>Pick a game.</h1>
+      <p>Play a few rounds, build your score and see how you get on.</p>
+      <button class="play" onclick="showGames()">PLAY</button>
+    </section>
+    <section class="section">
+      <h2 class="section-heading">CHOOSE YOUR GAME</h2>
+      <div class="games">
+        <button class="game" onclick="startBlackjack()"><strong>Blackjack</strong><small>Get as close to 21 as you can without going over.</small><span class="tag yellow">PLAY NOW</span></button>
+        <button class="game" onclick="startGoFish()"><strong>Go Fish</strong><small>Collect the most sets of four cards.</small><span class="tag cyan">PLAY NOW</span></button>
+        <button class="game" onclick="startPoker()"><strong>Five-card Poker</strong><small>Make the strongest five-card hand.</small><span class="tag pink">PLAY NOW</span></button>
+        <button class="game" onclick="showRules()"><strong>How to play</strong><small>Quick rules for all three games.</small><span class="tag purple">RULES</span></button>
+      </div>
+    </section>
+  </main>
+
+  <main id="gameScreen" class="screen hidden">
+    <button class="back" onclick="goHome()">← HOME</button>
+    <section class="panel">
+      <div class="panel-title" id="gameTitle">BLACKJACK</div>
+      <div id="gameContent"></div>
+    </section>
+  </main>
+
+  <main id="rulesScreen" class="screen hidden">
+    <button class="back" onclick="goHome()">← HOME</button>
+    <section class="panel">
+      <div class="panel-title">GAME RULES</div>
+      <p><b>Blackjack:</b> Try to reach 21. Number cards count as shown, face cards count as 10 and aces count as 1 or 11.</p>
+      <p><b>Go Fish:</b> Ask for a rank you hold. If the other player has it, they hand over those cards. Otherwise, draw a card. Four of a kind makes a set.</p>
+      <p><b>Five-card Poker:</b> Make the best five-card hand. You can exchange up to three cards once. Hands are ranked from high card to royal flush.</p>
+      <div class="notice">Points are just game scores. They cannot be bought or exchanged for money.</div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="tab cyan" onclick="showGames()"><span>▣</span>GAMES</button>
+    <button class="tab pink" onclick="dailyReward()"><span>★</span>DAILY</button>
+    <button class="tab purple" onclick="showRules()"><span>♧</span>RULES</button>
+    <button class="tab yellow" onclick="leaderboard()"><span>🏆</span>SCORES</button>
+  </nav>
+  <footer>Card Club · Play for points</footer>
+</div>
+<script>
+let points=1000, dailyClaimed=false, deck=[];
+const suits=['♠','♥','♦','♣'], ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const $=id=>document.getElementById(id);
+function update(){ $('points').textContent=points.toLocaleString(); $('level').textContent='LEVEL '+String(Math.max(1,Math.floor(points/1000))).padStart(2,'0');}
+function show(id){['home','gameScreen','rulesScreen'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
+function goHome(){show('home');}
+function showGames(){show('home');}
+function showRules(){show('rulesScreen');}
+function addPoints(n){points+=n;update();}
+function newDeck(){let d=[];for(let s of suits)for(let r of ranks)d.push({s,r});return d.sort(()=>Math.random()-.5);}
+function cardText(c){return c.r+c.s;}
+function cardHtml(c){return `<div class="card ${c.s==='♥'||c.s==='♦'?'red':''}">${cardText(c)}</div>`;}
+function value(c){if(c.r==='A')return 11;if(['K','Q','J'].includes(c.r))return 10;return +c.r;}
+function handValue(h){let v=h.reduce((a,c)=>a+value(c),0),aces=h.filter(c=>c.r==='A').length;while(v>21&&aces){v-=10;aces--;}return v;}
+function startBlackjack(){
+ deck=newDeck();let player=[deck.pop(),deck.pop()],dealer=[deck.pop(),deck.pop()];
+ show('gameScreen');$('gameTitle').textContent='BLACKJACK';
+ function render(msg=''){
+ $('gameContent').innerHTML=`<div class="row"><span>YOUR HAND</span><span class="pill">${handValue(player)}</span></div><div class="cards">${player.map(cardHtml).join('')}</div><div class="row"><span>DEALER</span><span class="pill">${msg?' '+handValue(dealer):'?'}</span></div><div class="cards">${dealer.map((c,i)=>!msg&&i===1?'<div class="card backcard">?</div>':cardHtml(c)).join('')}</div><div class="notice">${msg||'Hit to take another card, or stand to finish your hand.'}</div><div class="controls">${msg?'<button class="action green" onclick="startBlackjack()">PLAY AGAIN</button>':'<button class="action cyan" onclick="bjHit()">HIT</button><button class="action yellow" onclick="bjStand()">STAND</button>'}</div>`;
+ }
+ window.bjFinish=()=>{while(handValue(dealer)<17)dealer.push(deck.pop());let p=handValue(player),d=handValue(dealer),msg;if(p>21)msg='Bust. Dealer wins.';else if(d>21||p>d){msg='You win. +100 points';addPoints(100);}else if(p===d){msg='Draw. +50 points';addPoints(50);}else msg='Dealer wins. Better luck next round.';render(msg);};
+ window.bjHit=()=>{player.push(deck.pop());if(handValue(player)>21)bjFinish();else render();};
+ window.bjStand=()=>bjFinish();
+ render();
+}
+function startGoFish(){
+ let d=newDeck(),you=d.splice(0,7),cpu=d.splice(0,7),sets=0,cpuSets=0;
+ show('gameScreen');$('gameTitle').textContent='GO FISH';
+ function collect(hand){let count={};hand.forEach(c=>count[c.r]=(count[c.r]||0)+1);let made=0;for(let r in count)if(count[r]===4){hand.splice(0,hand.length,...hand.filter(c=>c.r!==r));made++;}return made;}
+ function render(msg=''){
+ $('gameContent').innerHTML=`<div class="row"><span>YOUR SETS</span><span class="pill">${sets}</span></div><div class="row"><span>COMPUTER SETS</span><span class="pill">${cpuSets}</span></div><div class="notice">${msg||'Choose a rank from your hand to ask the computer for it.'}</div><div class="cards">${you.map((c,i)=>`<button class="card ${c.s==='♥'||c.s==='♦'?'red':''}" onclick="fishAsk(${i})">${cardText(c)}</button>`).join('')}</div><div class="controls"><button class="action cyan" onclick="fishDraw()">GO FISH</button><button class="action green" onclick="startGoFish()">NEW GAME</button></div>`;
+ }
+ function check(){let a=collect(you),b=collect(cpu);sets+=a;cpuSets+=b;if(a)addPoints(a*100);if(sets+cpuSets>=13){let msg=sets>cpuSets?'You won the game. +200 points':sets===cpuSets?'It is a draw.':'Computer won this game.';if(sets>cpuSets)addPoints(200);render(msg);return true;}return false;}
+ window.fishAsk=i=>{if(!you[i])return;let r=you[i].r,found=cpu.filter(c=>c.r===r);if(found.length){cpu=cpu.filter(c=>c.r!==r);you.push(...found);if(check())return;render('The computer had '+found.length+' '+r+' card(s).');}else{if(d.length)you.push(d.pop());render('Go fish. You drew a card.');}};
+ window.fishDraw=()=>{if(d.length)you.push(d.pop());let ranksYou=you.map(c=>c.r),ask=ranksYou[Math.floor(Math.random()*ranksYou.length)],found=you.filter(c=>c.r===ask);if(found.length){you=you.filter(c=>c.r!==ask);cpu.push(...found);}if(check())return;render('You drew a card. The computer took a turn.');};
+ check();render();
+}
+function scoreHand(h){
+ let vals=h.map(c=>c.r==='A'?14:['K','Q','J'].includes(c.r)?({K:13,Q:12,J:11}[c.r]):+c.r).sort((a,b)=>b-a);
+ let counts={};vals.forEach(v=>counts[v]=(counts[v]||0)+1);
+ let groups=Object.values(counts).sort((a,b)=>b-a),flush=h.every(c=>c.s===h[0].s),straight=vals.every((v,i)=>i===0||vals[i-1]-v===1);
+ if(straight&&flush&&vals[0]===14)return 9;
+ if(groups[0]===4)return 8;if(groups[0]===3&&groups[1]===2)return 7;if(flush)return 6;if(straight)return 5;if(groups[0]===3)return 4;if(groups[0]===2&&groups[1]===2)return 3;if(groups[0]===2)return 2;return 1;
+}
+const handNames=['','High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Royal flush'];
+function startPoker(){
+ let d=newDeck(),hand=Array.from({length:5},()=>d.pop()),used=false;
+ show('gameScreen');$('gameTitle').textContent='FIVE-CARD POKER';
+ function render(msg=''){
+ $('gameContent').innerHTML=`<div class="notice">${msg||'Your hand is below. Exchange up to three cards, then reveal the result.'}</div><div class="cards">${hand.map((c,i)=>`<button id="pk${i}" class="card ${c.s==='♥'||c.s==='♦'?'red':''}" onclick="toggleCard(${i})">${cardText(c)}</button>`).join('')}</div><div class="controls">${used?'<button class="action green" onclick="startPoker()">NEW HAND</button>':'<button class="action pink" onclick="exchange()">EXCHANGE SELECTED</button><button class="action cyan" onclick="reveal()">KEEP HAND</button>'}</div><div class="notice">Selected cards are marked with a purple outline.</div>`;
+ }
+ window.toggleCard=i=>{if(used)return;let el=$('pk'+i);el.style.outline=el.style.outline?'':'4px solid #8750ef';};
+ window.exchange=()=>{if(used)return;let chosen=hand.map((c,i)=>$('pk'+i).style.outline?i:-1).filter(i=>i>=0);if(chosen.length>3){render('You can exchange up to three cards.');return;}chosen.forEach(i=>hand[i]=d.pop());used=true;render('Your new hand is ready. Reveal it to score.');};
+ window.reveal=()=>{if(used)return;used=true;let rank=scoreHand(hand);addPoints(rank>=5?100:25);render(handNames[rank]+'. '+(rank>=5?'+100':' +25')+' points.');};
+ render();
+}
+function dailyReward(){if(dailyClaimed){alert('You have already collected today’s reward.');return;}dailyClaimed=true;addPoints(100);alert('Daily reward collected: 100 points.');}
+function leaderboard(){alert('YOUR SCORE\\n'+points.toLocaleString()+' points');}
+update();
+</script>
+</body>
+</html>
